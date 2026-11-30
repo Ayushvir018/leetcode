@@ -60,14 +60,12 @@
 //         return dummy.next;
 //     }
 // };
-class Solution {
-public:
-    ListNode* solve(ListNode* list1, ListNode* list2) {
-        if (list1 == NULL) return list2;
-        if (list2 == NULL) return list1;
+ListNode* solve(ListNode* list1, ListNode* list2) {
+    if (list1 == NULL) return list2;
+    if (list2 == NULL) return list1;
 
-        ListNode* prev = list1;
-        ListNode* curr = list1->next;
+    ListNode* prev = list1;
+    ListNode* curr = list1->next;
         ListNode* next = list2;
 
         while (next != NULL) {
@@ -85,12 +83,13 @@ public:
             } else {
                 prev = curr;
                 curr = curr->next;
-            }
         }
-
-        return list1;
     }
 
+    return list1;
+}
+class Solution {
+public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
         if (list1 == NULL) return list2;
         if (list2 == NULL) return list1;
